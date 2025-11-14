@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESDU - Una Propuesta Pedagógica Integradora</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+Pro:wght@300;400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1a2b5f;
+            --secondary-blue: #4a7fb5;
+            --accent-gold: #f9c80e;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+            --dark-gray: #212529;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--light-gray);
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Source Serif Pro', serif;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header */
+        header {
+            background-color: var(--white);
+            color: var(--primary-blue);
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-bottom: 3px solid var(--accent-gold);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-title {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .logo img {
+            height: 70px;
+        }
+        
+        .header-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header-text h1 {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .header-text p {
+            color: var(--secondary-blue);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            padding: 3rem 0;
+            color: var(--white);
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+        }
+        
+        .highlight {
+            background-color: rgba(249, 200, 14, 0.3);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 500;
+            color: var(--dark-gray);
+        }
+        
+        /* Estaciones Grid */
+        .estaciones {
+            padding: 4rem 0;
+        }
+        
+        .estaciones-intro {
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            text-align: center;
+        }
+        
+        .estaciones-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+        }
+        
+        .estacion-card {
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border: 1px solid var(--medium-gray);
+        }
+        
+        .estacion-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .estacion-header {
+            background: linear-gradient(135deg, var(--secondary-blue) 0%, var(--primary-blue) 100%);
+            color: var(--white);
+            padding: 1.8rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .estacion-header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+        
+        .estacion-card:hover .estacion-header::before {
+            transform: translateX(100%);
+        }
+        
+        .estacion-header h3 {
+            color: var(--white);
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .estacion-tag {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .estacion-body {
+            padding: 1.8rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .estacion-body h4 {
+            color: var(--primary-blue);
+            border-bottom: 1px solid var(--medium-gray);
+            padding-bottom: 0.7rem;
+            margin-top: 0;
+            font-size: 1.1rem;
+        }
+        
+        .estacion-body p {
+            margin-bottom: 1.2rem;
+        }
+        
+        .estacion-body ul {
+            padding-left: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .estacion-body li {
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+        
+        .estacion-body li::before {
+            content: "•";
+            color: var(--secondary-blue);
+            font-weight: bold;
+            position: absolute;
+            left: -1rem;
+        }
+        
+        .btn-container {
+            margin-top: auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-gold);
+            color: var(--dark-gray);
+            padding: 0.8rem 1.8rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            text-decoration: none;
+            width: 100%;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn:hover {
+            background-color: #e0b30c;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Herramientas Section */
+        .herramientas {
+            background-color: var(--white);
+            padding: 4rem 0;
+            border-top: 1px solid var(--medium-gray);
+            border-bottom: 1px solid var(--medium-gray);
+        }
+        
+        .herramientas-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .herramientas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .herramienta-card {
+            background: var(--light-gray);
+            border-radius: 8px;
+            padding: 2rem;
+            transition: var(--transition);
+            border: 1px solid var(--medium-gray);
+            text-align: center;
+        }
+        
+        .herramienta-card:hover {
+            background: var(--white);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transform: translateY(-5px);
+        }
+        
+        .herramienta-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--secondary-blue) 0%, var(--primary-blue) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .herramienta-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+        }
+        
+        .herramienta-card p {
+            margin-bottom: 1.5rem;
+            color: var(--dark-gray);
+            font-size: 0.95rem;
+        }
+        
+        .herramienta-link {
+            display: inline-block;
+            color: var(--secondary-blue);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            border-bottom: 1px solid transparent;
+        }
+        
+        .herramienta-link:hover {
+            color: var(--primary-blue);
+            border-bottom: 1px solid var(--primary-blue);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 2rem 0;
+        }
+        
+        .modal-content {
+            background-color: var(--white);
+            margin: 2% auto;
+            padding: 2.5rem;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.8rem;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--dark-gray);
+            transition: var(--transition);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .close-btn:hover {
+            background-color: var(--medium-gray);
+        }
+        
+        .modal h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1.8rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--accent-gold);
+        }
+        
+        .modal-section {
+            margin-bottom: 2rem;
+        }
+        
+        .modal-section h4 {
+            color: var(--secondary-blue);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+        
+        .prompt-example {
+            background-color: var(--light-gray);
+            padding: 1.2rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            font-style: italic;
+            border-left: 4px solid var(--secondary-blue);
+            position: relative;
+        }
+        
+        .copy-btn {
+            position: absolute;
+            top: 0.8rem;
+            right: 0.8rem;
+            background: var(--secondary-blue);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 0.3rem 0.6rem;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .copy-btn:hover {
+            background: var(--primary-blue);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 2.5rem 0;
+            text-align: center;
+        }
+        
+        footer p {
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+        
+        .footer-logo {
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-logo img {
+            height: 50px;
+            filter: brightness(0) invert(1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .logo-title {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .header-text h1 {
+                font-size: 1.6rem;
+            }
+            
+            .estaciones-grid {
+                grid-template-columns: 1fr;
+                max-width: 600px;
+                margin: 0 auto;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .herramientas-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .modal-content {
+                padding: 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .herramientas-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                padding: 1.5rem;
+                margin: 5% auto;
+            }
+            
+            .hero {
+                padding: 2rem 0;
+            }
+            
+            .estaciones, .herramientas {
+                padding: 3rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo-title">
+                <div class="logo">
+                    <img src="https://esdu.ffyl.uncu.edu.ar/pluginfile.php/1/theme_adaptable/logo/1710238677/Logo_Esdu_Extendido.png" alt="Logo ESDU" aria-label="Especialización en Docencia Universitaria">
+                </div>
+                <div class="header-text">
+                    <h1>Una Propuesta Pedagógica Integradora</h1>
+                    <p>Taller Lúdico con Inteligencia Artificial</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h2>Exploración Creativa con Inteligencia Artificial</h2>
+            <p>Este espacio está diseñado para experimentar con herramientas de IA de maneras no convencionales, utilizando la tecnología como mediadora del pensamiento pedagógico y generadora de perspectivas inesperadas.</p>
+            <p>Durante el taller, explorarás cuatro aproximaciones diferentes que te permitirán reflexionar sobre tu práctica docente desde ángulos innovadores. <span class="highlight">Selecciona dos de las cuatro estaciones</span> para experimentar durante la sesión.</p>
+        </div>
+    </section>
+
+    <!-- Estaciones del Taller -->
+    <section class="estaciones">
+        <div class="container">
+            <div class="estaciones-intro">
+                <h2>Estaciones del Taller</h2>
+                <p>Cada estación ofrece una aproximación única al uso de la IA en la reflexión pedagógica, combinando fundamentación teórica con experimentación práctica.</p>
+            </div>
+            
+            <div class="estaciones-grid">
+                <!-- Estación 1 -->
+                <div class="estacion-card">
+                    <div class="estacion-header">
+                        <h3>La Metáfora Visual</h3>
+                        <div class="estacion-tag">Ideogram / DALL-E</div>
+                    </div>
+                    <div class="estacion-body">
+                        <h4>Objetivo</h4>
+                        <p>Crear una representación visual metafórica de tu práctica pedagógica utilizando herramientas de generación de imágenes con IA.</p>
+                        
+                        <h4>Metodología</h4>
+                        <ul>
+                            <li>Identifica 3-4 características esenciales de tu práctica</li>
+                            <li>Formula un prompt describiendo la metáfora conceptual</li>
+                            <li>Genera la imagen utilizando Ideogram, Gemini o DALL-E</li>
+                            <li>Reflexiona sobre cómo la metáfora visual revela aspectos de tu práctica</li>
+                        </ul>
+                        
+                        <div class="btn-container">
+                            <button class="btn modal-btn" data-modal="modal1">Explorar ejemplos y recursos</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Estación 2 -->
+                <div class="estacion-card">
+                    <div class="estacion-header">
+                        <h3>El Diálogo Socrático</h3>
+                        <div class="estacion-tag">Gemini / ChatGPT</div>
+                    </div>
+                    <div class="estacion-body">
+                        <h4>Objetivo</h4>
+                        <p>Invertir el rol habitual con la IA, solicitando que formule preguntas profundas sobre tu práctica en lugar de proporcionar respuestas.</p>
+                        
+                        <h4>Metodología</h4>
+                        <ul>
+                            <li>Comparte brevemente tu práctica pedagógica con la IA</li>
+                            <li>Solicita explícitamente preguntas socráticas de reflexión</li>
+                            <li>Analiza y responde mentalmente a las preguntas generadas</li>
+                            <li>Identifica las cuestiones más provocadoras para profundizar</li>
+                        </ul>
+                        
+                        <div class="btn-container">
+                            <button class="btn modal-btn" data-modal="modal2">Explorar ejemplos y recursos</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Estación 3 -->
+                <div class="estacion-card">
+                    <div class="estacion-header">
+                        <h3>La Perspectiva Extraña</h3>
+                        <div class="estacion-tag">Gemini / ChatGPT</div>
+                    </div>
+                    <div class="estacion-body">
+                        <h4>Objetivo</h4>
+                        <p>Analizar tu práctica desde perspectivas inusuales para descentrar tu mirada habitual y descubrir aspectos ocultos.</p>
+                        
+                        <h4>Metodología</h4>
+                        <ul>
+                            <li>Comparte tu práctica pedagógica con la IA</li>
+                            <li>Selecciona una perspectiva inusual para el análisis</li>
+                            <li>Solicita a la IA que adopte completamente ese punto de vista</li>
+                            <li>Reflexiona sobre los aspectos más sorprendentes identificados</li>
+                        </ul>
+                        
+                        <div class="btn-container">
+                            <button class="btn modal-btn" data-modal="modal3">Explorar ejemplos y recursos</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Estación 4 -->
+                <div class="estacion-card">
+                    <div class="estacion-header">
+                        <h3>La Canción Pedagógica</h3>
+                        <div class="estacion-tag">Suno AI</div>
+                    </div>
+                    <div class="estacion-body">
+                        <h4>Objetivo</h4>
+                        <p>Sintetizar tu práctica pedagógica en una composición musical con letra y música utilizando herramientas de IA musical.</p>
+                        
+                        <h4>Metodología</h4>
+                        <ul>
+                            <li>Identifica la esencia de tu práctica en 2-3 frases clave</li>
+                            <li>Formula un prompt para Suno AI describiendo el estilo musical</li>
+                            <li>Genera la canción (proceso tarda 1-2 minutos)</li>
+                            <li>Comparte y reflexiona sobre la representación musical</li>
+                        </ul>
+                        
+                        <div class="btn-container">
+                            <button class="btn modal-btn" data-modal="modal4">Explorar ejemplos y recursos</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Herramientas Section -->
+    <section class="herramientas">
+        <div class="container">
+            <div class="herramientas-header">
+                <h2>Recursos y Herramientas</h2>
+                <p>Acceso a los ecosistemas y plataformas de IA para el desarrollo del taller</p>
+            </div>
+            
+            <div class="herramientas-grid">
+                <div class="herramienta-card">
+                    <div class="herramienta-icon">PD</div>
+                    <h3>Muro de Desafíos</h3>
+                    <p>Espacio colaborativo para compartir producciones y reflexiones durante el taller</p>
+                    <a href="https://padlet.com/educatecno/esdu29_m2_p6" target="_blank" class="herramienta-link">Acceder al recurso</a>
+                </div>
+                
+                <div class="herramienta-card">
+                    <div class="herramienta-icon">NB</div>
+                    <h3>Ecosistema NotebookLM</h3>
+                    <p>Entorno con materiales teóricos del módulo organizados para consulta contextualizada</p>
+                    <a href="https://notebooklm.google.com/notebook/3dd0c8f3-9106-4cb8-aa53-5a3296be8ecd?authuser=4" target="_blank" class="herramienta-link">Acceder al recurso</a>
+                </div>
+                
+                <div class="herramienta-card">
+                    <div class="herramienta-icon">GM</div>
+                    <h3>Ecosistema Gemini</h3>
+                    <p>Asistente pedagógico especializado con acceso a materiales del módulo</p>
+                    <a href="https://gemini.google.com/gem/1BVVviI-0zEwaj2XpBjj6OaZeydHdDZQL?usp=sharing" target="_blank" class="herramienta-link">Acceder al recurso</a>
+                </div>
+                
+                <div class="herramienta-card">
+                    <div class="herramienta-icon">BP</div>
+                    <h3>Bot POE</h3>
+                    <p>Asistente de IA configurado específicamente para el análisis pedagógico</p>
+                    <a href="https://poe.com/EcosistemaIA-ESDU" target="_blank" class="herramienta-link">Acceder al recurso</a>
+                </div>
+                
+                <div class="herramienta-card">
+                    <div class="herramienta-icon">CG</div>
+                    <h3>Proyecto ChatGPT</h3>
+                    <p>Espacio de trabajo preconfigurado en ChatGPT para el desarrollo del taller</p>
+                    <a href="https://chatgpt.com/share/69171836-c1d8-8007-a78b-dbe011f8925d" target="_blank" class="herramienta-link">Acceder al recurso</a>
+                </div>
+                
+                <div class="herramienta-card">
+                    <div class="herramienta-icon">SA</div>
+                    <h3>Suno AI</h3>
+                    <p>Plataforma especializada en generación de canciones con IA a partir de descripciones textuales</p>
+                    <a href="https://suno.com/create?signup_source=splashpage&referrer=%2Fhome&redirected_from=signin" target="_blank" class="herramienta-link">Acceder al recurso</a>
+                </div>
+                
+                <div class="herramienta-card">
+                    <div class="herramienta-icon">IG</div>
+                    <h3>Ideogram</h3>
+                    <p>Herramienta de generación de imágenes con especial capacidad para integrar texto en las composiciones</p>
+                    <a href="https://ideogram.ai/t/explore" target="_blank" class="herramienta-link">Acceder al recurso</a>
+                </div>
+                
+                <div class="herramienta-card">
+                    <div class="herramienta-icon">GE</div>
+                    <h3>Gemini</h3>
+                    <p>Plataforma de IA de Google con capacidades multimodales para texto e imágenes</p>
+                    <a href="https://gemini.google.com/app" target="_blank" class="herramienta-link">Acceder al recurso</a>
+                </div>
+                
+                <div class="herramienta-card">
+                    <div class="herramienta-icon">CP</div>
+                    <h3>Copilot</h3>
+                    <p>Asistente de IA de Microsoft integrado con el ecosistema de herramientas de productividad</p>
+                    <a href="https://copilot.microsoft.com/" target="_blank" class="herramienta-link">Acceder al recurso</a>
+                </div>
+                
+                <div class="herramienta-card">
+                    <div class="herramienta-icon">GR</div>
+                    <h3>Grok</h3>
+                    <p>Plataforma de IA con enfoque en conversaciones más extensas y contextualizadas</p>
+                    <a href="https://grok.com" target="_blank" class="herramienta-link">Acceder al recurso</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">
+                <img src="https://esdu.ffyl.uncu.edu.ar/pluginfile.php/1/theme_adaptable/logo/1710238677/Logo_Esdu_Extendido.png" alt="Logo ESDU">
+            </div>
+            <p>Especialización en Docencia Universitaria - Módulo 2: El Aprendizaje en la Universidad</p>
+            <p>Práctica 6: Una Propuesta Pedagógica Integradora</p>
+        </div>
+    </footer>
+
+    <!-- Modales -->
+    <!-- Modal 1: La Metáfora Visual -->
+    <div id="modal1" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>La Metáfora Visual - Recursos y Ejemplos</h3>
+            
+            <div class="modal-section">
+                <h4>Prompt Sugerido</h4>
+                <div class="prompt-example">
+                    "Crea una imagen metafórica que represente una práctica pedagógica con estas características: [describir tu práctica]. La imagen debe ser conceptual, no literal. Estilo: ilustración educativa, colores cálidos."
+                    <button class="copy-btn" data-text='Crea una imagen metafórica que represente una práctica pedagógica con estas características: [describir tu práctica]. La imagen debe ser conceptual, no literal. Estilo: ilustración educativa, colores cálidos.'>Copiar</button>
+                </div>
+            </div>
+            
+            <div class="modal-section">
+                <h4>Ejemplo de Prompt</h4>
+                <div class="prompt-example">
+                    "Crea una imagen metafórica que represente una práctica pedagógica centrada en el diálogo genuino y la construcción colectiva. La imagen debe mostrar elementos que se conectan y entrelazan. Estilo: ilustración educativa, colores cálidos."
+                    <button class="copy-btn" data-text='Crea una imagen metafórica que represente una práctica pedagógica centrada en el diálogo genuino y la construcción colectiva. La imagen debe mostrar elementos que se conectan y entrelazan. Estilo: ilustración educativa, colores cálidos.'>Copiar</button>
+                </div>
+            </div>
+            
+            <div class="modal-section">
+                <h4>Herramientas Recomendadas</h4>
+                <ul>
+                    <li><strong>Ideogram:</strong> Especializado en imágenes con texto integrado, ideal para representaciones conceptuales</li>
+                    <li><strong>Gemini:</strong> Genera imágenes de alta calidad con buen entendimiento del contexto educativo</li>
+                    <li><strong>DALL-E:</strong> Versátil para diferentes estilos visuales y representaciones abstractas</li>
+                </ul>
+            </div>
+            
+            <div class="modal-section">
+                <h4>Estrategias para Prompts Efectivos</h4>
+                <ul>
+                    <li>Identifica 2-3 conceptos centrales de tu práctica antes de formular el prompt</li>
+                    <li>Experimenta con diferentes estilos (ilustración, realista, abstracto) para encontrar la mejor representación</li>
+                    <li>Si la primera imagen no captura tu idea, itera añadiendo más detalles específicos o ajustando la metáfora</li>
+                    <li>Considera solicitar variaciones una vez que obtengas una imagen cercana a tu concepto</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: El Diálogo Socrático -->
+    <div id="modal2" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>El Diálogo Socrático - Recursos y Ejemplos</h3>
+            
+            <div class="modal-section">
+                <h4>Prompt Sugerido</h4>
+                <div class="prompt-example">
+                    "He diseñado esta práctica pedagógica: [descripción breve]. En lugar de darme sugerencias, hazme 5 preguntas socráticas que me ayuden a reflexionar más profundamente. Cuestiona mis supuestos, invítame a fundamentar mejor mis decisiones."
+                    <button class="copy-btn" data-text='He diseñado esta práctica pedagógica: [descripción breve]. En lugar de darme sugerencias, hazme 5 preguntas socráticas que me ayuden a reflexionar más profundamente. Cuestiona mis supuestos, invítame a fundamentar mejor mis decisiones.'>Copiar</button>
+                </div>
+            </div>
+            
+            <div class="modal-section">
+                <h4>Ejemplo de Prompt</h4>
+                <div class="prompt-example">
+                    "He diseñado una práctica pedagógica donde los estudiantes trabajan en proyectos colaborativos sobre problemas reales de su comunidad. En lugar de darme sugerencias, hazme 5 preguntas socráticas que me ayuden a reflexionar más profundamente sobre esta propuesta. Cuestiona mis supuestos, invítame a fundamentar mejor mis decisiones."
+                    <button class="copy-btn" data-text='He diseñado una práctica pedagógica donde los estudiantes trabajan en proyectos colaborativos sobre problemas reales de su comunidad. En lugar de darme sugerencias, hazme 5 preguntas socráticas que me ayuden a reflexionar más profundamente sobre esta propuesta. Cuestiona mis supuestos, invítame a fundamentar mejor mis decisiones.'>Copiar</button>
+                </div>
+            </div>
+            
+            <div class="modal-section">
+                <h4>Herramientas Recomendadas</h4>
+                <ul>
+                    <li><strong>Gemini con ecosistema personalizado:</strong> Contextualiza mejor las preguntas según los marcos teóricos del módulo</li>
+                    <li><strong>ChatGPT:</strong> Excelente para generar preguntas profundas y variadas</li>
+                    <li><strong>Ecosistemas pre-construidos:</strong> Proporcionan preguntas más fundamentadas teóricamente</li>
+                </ul>
+            </div>
+            
+            <div class="modal-section">
+                <h4>Estrategias para Diálogos Productivos</h4>
+                <ul>
+                    <li>Proporciona suficiente contexto sobre tu práctica para que las preguntas sean relevantes</li>
+                    <li>Puedes solicitar preguntas específicas sobre aspectos que te generan dudas o tensiones</li>
+                    <li>Si las primeras preguntas no son suficientemente profundas, pide reformulaciones o preguntas adicionales</li>
+                    <li>Considera responder mentalmente a 2-3 preguntas antes de solicitar más, para profundizar la reflexión</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: La Perspectiva Extraña -->
+    <div id="modal3" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>La Perspectiva Extraña - Recursos y Ejemplos</h3>
+            
+            <div class="modal-section">
+                <h4>Prompt Sugerido</h4>
+                <div class="prompt-example">
+                    "Analiza esta práctica pedagógica desde la perspectiva de [elegir: estudiante del 2050 / Paulo Freire / antropólogo que estudia rituales educativos / estudiante que odia tu materia / diseñador de experiencias]. Adopta completamente ese punto de vista. ¿Qué fortalezas identificarías? ¿Qué cuestionarías? ¿Qué sugerencias harías?"
+                    <button class="copy-btn" data-text='Analiza esta práctica pedagógica desde la perspectiva de [elegir: estudiante del 2050 / Paulo Freire / antropólogo que estudia rituales educativos / estudiante que odia tu materia / diseñador de experiencias]. Adopta completamente ese punto de vista. ¿Qué fortalezas identificarías? ¿Qué cuestionarías? ¿Qué sugerencias harías?'>Copiar</button>
+                </div>
+            </div>
+            
+            <div class="modal-section">
+                <h4>Ejemplo de Prompt</h4>
+                <div class="prompt-example">
+                    "Analiza esta práctica pedagógica desde la perspectiva de Paulo Freire. Adopta completamente su punto de vista. ¿Qué fortalezas identificarías? ¿Qué cuestionarías? ¿Qué sugerencias harías? La práctica consiste en [descripción breve]."
+                    <button class="copy-btn" data-text='Analiza esta práctica pedagógica desde la perspectiva de Paulo Freire. Adopta completamente su punto de vista. ¿Qué fortalezas identificarías? ¿Qué cuestionarías? ¿Qué sugerencias harías? La práctica consiste en [descripción breve].'>Copiar</button>
+                </div>
+            </div>
+            
+            <div class="modal-section">
+                <h4>Perspectivas Sugeridas</h4>
+                <ul>
+                    <li><strong>Estudiante del 2050:</strong> ¿Cómo se vería tu práctica desde las necesidades educativas futuras?</li>
+                    <li><strong>Paulo Freire:</strong> ¿Qué diría sobre la relación dialógica y la conciencia crítica?</li>
+                    <li><strong>Antropólogo:</strong> ¿Qué rituales, símbolos y prácticas culturales identifica en tu propuesta?</li>
+                    <li><strong>Estudiante desmotivado:</strong> ¿Qué aspectos no funcionarían para alguien con poca motivación?</li>
+                    <li><strong>Diseñador de experiencias:</strong> ¿Cómo mejorar la experiencia de aprendizaje desde el diseño centrado en el usuario?</li>
+                </ul>
+            </div>
+            
+            <div class="modal-section">
+                <h4>Estrategias para Análisis desde Perspectivas</h4>
+                <ul>
+                    <li>Elige perspectivas que realmente desafíen tus supuestos y puntos ciegos</li>
+                    <li>Puedes combinar perspectivas para obtener análisis más ricos y multidimensionales</li>
+                    <li>Presta atención a lo que la perspectiva elegida NO ve o no valora en tu práctica</li>
+                    <li>Considera contrastar dos perspectivas opuestas para identificar tensiones productivas</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4: La Canción Pedagógica -->
+    <div id="modal4" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>La Canción Pedagógica - Recursos y Ejemplos</h3>
+            
+            <div class="modal-section">
+                <h4>Prompt Sugerido</h4>
+                <div class="prompt-example">
+                    "Crea una canción [género musical] sobre una práctica pedagógica que [descripción breve de tu práctica]. La letra debe capturar [intención pedagógica] con tono [estado de ánimo]. Incluye metáforas sobre aprendizaje y transformación."
+                    <button class="copy-btn" data-text='Crea una canción [género musical] sobre una práctica pedagógica que [descripción breve de tu práctica]. La letra debe capturar [intención pedagógica] con tono [estado de ánimo]. Incluye metáforas sobre aprendizaje y transformación.'>Copiar</button>
+                </div>
+            </div>
+            
+            <div class="modal-section">
+                <h4>Ejemplo de Prompt</h4>
+                <div class="prompt-example">
+                    "Crea una canción folk acústica sobre una práctica pedagógica que promueve el diálogo genuino y parte de problemas reales de los estudiantes. La letra debe capturar la idea de construir conocimiento colectivamente, con tono reflexivo pero esperanzador. Incluye metáforas sobre aprendizaje y transformación."
+                    <button class="copy-btn" data-text='Crea una canción folk acústica sobre una práctica pedagógica que promueve el diálogo genuino y parte de problemas reales de los estudiantes. La letra debe capturar la idea de construir conocimiento colectivamente, con tono reflexivo pero esperanzador. Incluye metáforas sobre aprendizaje y transformación.'>Copiar</button>
+                </div>
+            </div>
+            
+            <div class="modal-section">
+                <h4>Herramienta Principal</h4>
+                <ul>
+                    <li><strong>Suno AI:</strong> Plataforma especializada en generar canciones completas con letra y música a partir de descripciones textuales</li>
+                </ul>
+            </div>
+            
+            <div class="modal-section">
+                <h4>Estrategias para Composición con IA</h4>
+                <ul>
+                    <li>Suno genera dos versiones por prompt; escoge la que mejor capture la esencia de tu práctica</li>
+                    <li>Experimenta con diferentes géneros musicales (rock, pop, balada, folk, etc.) según el tono que quieras transmitir</li>
+                    <li>Incluye en tu descripción elementos específicos sobre el estado de ánimo, tempo y estilo vocal deseado</li>
+                    <li>Si el resultado no te convence, modifica el prompt ajustando la descripción de tu práctica o el estilo musical</li>
+                    <li>Considera generar variaciones una vez que obtengas una composición cercana a tu concepto</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Funcionalidad para los modales
+        document.addEventListener('DOMContentLoaded', function() {
+            const modalBtns = document.querySelectorAll('.modal-btn');
+            const modals = document.querySelectorAll('.modal');
+            const closeBtns = document.querySelectorAll('.close-btn');
+            const copyBtns = document.querySelectorAll('.copy-btn');
+            
+            // Abrir modal
+            modalBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const modalId = this.getAttribute('data-modal');
+                    document.getElementById(modalId).style.display = 'block';
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            // Cerrar modal con botón X
+            closeBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.closest('.modal').style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                });
+            });
+            
+            // Cerrar modal al hacer clic fuera del contenido
+            window.addEventListener('click', function(e) {
+                modals.forEach(modal => {
+                    if (e.target === modal) {
+                        modal.style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+            });
+            
+            // Cerrar modal con tecla Escape
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    modals.forEach(modal => {
+                        modal.style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                    });
+                }
+            });
+            
+            // Funcionalidad para copiar texto de prompts
+            copyBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const textToCopy = this.getAttribute('data-text');
+                    navigator.clipboard.writeText(textToCopy).then(() => {
+                        const originalText = this.textContent;
+                        this.textContent = '¡Copiado!';
+                        setTimeout(() => {
+                            this.textContent = originalText;
+                        }, 2000);
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
